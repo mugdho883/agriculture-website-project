@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tomato - Product Details</title>
+    <link rel="stylesheet" href="assets/css/shop-details.css">
+    
+</head>
+<body>
+    <div class="container">
+        <div class="product-section">
+            <div class="product-image">
+                <img src="assets/images/images/tometo.jpg" alt="Fresh Tomato">
+            </div>
+            
+            <div class="product-details">
+                <h1>Tomato</h1>
+                <div class="price">$80.00</div>
+                <div class="rating">★★★★★ (5 Customer Review)</div>
+                
+                <p class="product-description">
+                    Ripe yet varieties a huge Production. Ellipis dragon infestasum very iorem lectus's precursers nostrud donec dicing momentos felig cods meos faucibus gignissim dignissim.
+                </p>
+
+                <div class="quantity-selector">
+                    <label>Choose Quantity</label>
+                    <div class="quantity-controls">
+                        <button onclick="decreaseQty()">-</button>
+                        <input type="number" id="quantity" value="1" min="1">
+                        <button onclick="increaseQty()">+</button>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-cart">Add to Cart</button>
+                    <button class="btn btn-buy">Buy Now</button>
+                </div>
+
+                <div class="share-section">
+                    <span>Share with Friends</span>
+                    <div class="social-icons">
+                        <a href="#" title="Facebook">f</a>
+                        <a href="#" title="Twitter">t</a>
+                        <a href="#" title="Pinterest">p</a>
+                        <a href="#" title="Instagram">i</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="description-section">
+            <h2>Description</h2>
+            <p>Lorem ipsum dolor sit amet consectetur, adipiscing elit. Nulla et nulla mauris interdum erat lorem lectus non ut molestie nulla nunc vel ultricies. In eget mi nulla ligula Occorui tristique turpis et consectetur adipiscing pellentesque duis Eget justo diam erat non veli ligaturis suspense. Pellentesque dis dapibus maquine Interdum cum non imperdiet, iaculis class curators congare suspendisse.</p>
+            
+            <p>Urequam ac facilisis enotum venenatis euguet. Nullam semper turpis in duis sipen sipmly that dignissimos turpis am consequam ad. Ut cursam sem porta nec fermentum pussimila. Nec porttitor enim en in magna sem sed tempus dolor mauris velintisca eu.</p>
+            
+            <p>Aenean sed facilisi in nidumus libero eu dolor molestie euguet. Cras sapis turpis es pretium dignissimos nullam sagittis or tristique tristis porta Lorem in mauris it nam commas lacus. Id porttitor massa facilisis at nulsis leo cursus non preteus lorem evelit et mauris tec accumun mollis nibilibus euguet anon non teus tec tempus dignissim laturis.</p>
+        </div>
+
+        <div class="review-section">
+            <h2>1 review for Tomato</h2>
+            
+            <div class="review-item">
+                <img src="assets/images/images/WhatsApp Image 2025-12-12 at 20.26.37_8202c68e.jpg" alt="Mohotashim khan" class="review-avatar">
+                <div class="review-content">
+                    <h3>Mohotashim khan</h3>
+                    <div class="review-date">July 10, 2023</div>
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque dignissim nisi a odio laoreet, a commodo nulla pellentesque. Integer vitae lorem dolor elit. Vivamus mauris egestas nec tellus dignissim sagittis. A scelerisque odio turpis sagittis eget accumsan non posuere lorem turpis in sem amet. Viverra mauris amet non preteus tortor urna dolor viverra quam sit amet preteus tector ipsum.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="add-review-section">
+            <h2>Add a review</h2>
+            <p>Your email address will not be published. Required fields are marked <span style="color: red;">*</span></p>
+            
+            <div class="form-group">
+                <label>Your rating</label>
+                <div class="star-rating" id="starRating">
+                    <span onclick="setRating(1)">★</span>
+                    <span onclick="setRating(2)">★</span>
+                    <span onclick="setRating(3)">★</span>
+                    <span onclick="setRating(4)">★</span>
+                    <span onclick="setRating(5)">★</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Your Review</label>
+                <textarea placeholder="Write your review here..."></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="Enter your email">
+                </div>
+            </div>
+
+            <button class="btn-submit">Submit Review</button>
+        </div>
+    </div>
+
+    <script>
+        function increaseQty() {
+            const input = document.getElementById('quantity');
+            input.value = parseInt(input.value) + 1;
+        }
+
+        function decreaseQty() {
+            const input = document.getElementById('quantity');
+            if (parseInt(input.value) > 1) {
+                input.value = parseInt(input.value) - 1;
+            }
+        }
+
+        function setRating(rating) {
+            const stars = document.querySelectorAll('#starRating span');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
